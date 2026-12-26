@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A New Year's Question ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <section class="card" id="questionCard" aria-live="polite">
+      <div class="sparkle-badge" aria-hidden="true">
+        <svg class="crest-icon" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z"
+            fill="url(#goldGrad)"
+          />
+          <defs>
+            <linearGradient id="goldGrad" x1="3" y1="2" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4d6" />
+              <stop offset="50%" stop-color="#f2c98a" />
+              <stop offset="100%" stop-color="#e59db0" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span id="badgeYear">MIDNIGHT • 2027</span>
+      </div>
+
+      <h1 class="headline" id="headline">
+        <span class="salutation" id="salutation" hidden></span>
+        Will you be my<br />
+        <span class="accent-italic">New Year’s kiss?</span>
+      </h1>
+
+      <p class="subtitle" id="subtitle">
+        When the clock hits midnight and the sky lights up, there’s only one person I want standing right next to me.
+      </p>
+
+      <div class="countdown" id="countdown" aria-label="Countdown to New Year">
+        <div class="time-box">
+          <span class="time-value" id="cdDays">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <span class="time-sep" aria-hidden="true">:</span>
+        <div class="time-box">
+          <span class="time-value" id="cdHours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <span class="time-sep" aria-hidden="true">:</span>
+        <div class="time-box">
+          <span class="time-value" id="cdMins">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <span class="time-sep" aria-hidden="true">:</span>
+        <div class="time-box">
+          <span class="time-value" id="cdSecs">00</span>
+          <span class="time-label">Sec</span>
+        </div>
+      </div>
+
+      <div class="actions" id="actionsArea">
+        <button type="button" class="btn btn-yes" id="yesBtn">
+          <span class="btn-yes-text">Yes, of course</span>
+          <span class="btn-heart" aria-hidden="true">♡</span>
+        </button>
+
+        <button type="button" class="btn btn-no" id="noBtn">
+          No
+        </button>
+      </div>
+
+      <p class="tease-note" id="teaseNote" aria-live="polite"></p>
+    </section>
+
+    <section class="card card-celebrate" id="celebrateCard" hidden aria-live="polite">
+      <div class="celebrate-icon" aria-hidden="true">🥂</div>
+
+      <div class="sparkle-badge">
+        <span id="celebrateBadge">IT’S OFFICIAL • 2027</span>
+      </div>
+
+      <h2 class="headline celebrate-headline">
+        Best start to the year<br />
+        <span class="accent-italic">I could ask for.</span>
+      </h2>
+
+      <p class="subtitle celebrate-subtitle" id="celebrateSubtitle">
+        I knew you’d say yes. Saving my midnight countdown—and my favorite spot right beside me—just for you.
+      </p>
+
+      <div class="ticket" aria-label="Midnight reservation ticket">
+        <div class="ticket-row">
+          <span class="ticket-key">DATE</span>
+          <span class="ticket-val" id="ticketDate">January 1, 2027 • 12:00 AM</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-row">
+          <span class="ticket-key">WITH</span>
+          <span class="ticket-val" id="ticketWith">Chum &amp; Tinus Chum</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-row">
+          <span class="ticket-key">STATUS</span>
+          <span class="ticket-val ticket-status">Locked in ✨</span>
+        </div>
+      </div>
+
+      <div class="celebrate-actions">
+        <button type="button" class="btn btn-yes" id="moreFireworksBtn">
+          More fireworks 🎆
+        </button>
+        <button type="button" class="btn btn-ghost" id="replayBtn">
+          Ask me again
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
